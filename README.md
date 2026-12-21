@@ -1,5 +1,13 @@
 # rugzakje-hackerhotel2027badge: ESP32-C6 backpack for the HH2027 badge
 
+| Top | Bottom |
+|---|---|
+| ![top](docs/render-iso.png) | ![bottom](docs/render-iso-bottom.png) |
+| ![top, flat](docs/render-top.png) | ![bottom, flat](docs/render-bottom.png) |
+
+Renders: `kicad-cli pcb render --quality high --use-board-stackup-colors`
+(see `tools/render.sh`).
+
 An add-on board that plugs into header J3 on the back of the Hacker Hotel
 2027 badge. It carries an ESP32-C6-MINI-1: WiFi (ESPHome) or Zigbee/Thread
 (802.15.4), so Home Assistant can control the badge.
