@@ -88,25 +88,25 @@ VCC, so its pins switch at VCC level too.
 - Top: module, USB-C, LDO (U2, C1, C9), D2, CC resistors, EN RC, LED.
   Bottom: the J3 socket (SMD, 1.27 mm), U3/U4 with their decoupling,
   Q1/Q2/Q3, pull-ups, TP1, the 3V3 decoupling of the module
-  (C2, C3, under pin 3). Between the boards there is about 5 mm (male
-  header + socket), more than enough for SOT-23 and 0402, and for the
-  badge's U1 (LQFP, 1.6 mm).
+  (C2, C3, under pin 3). Between the boards there is the 3.4 mm of the
+  socket plus the plastic of the male header (about 1.5 mm): enough for
+  SOT-23 and 0402, and for the badge's U1 (LQFP, 1.6 mm).
 - 3D: the ESP32-C6-MINI-1 STEP is in `3dmodels/` (from Espressif, see the
   README there). The USB-C uses the GCT USB4105 model as a stand-in, as on
   the badge.
 - 2 layers, 1.6 mm, JLC-style rules in the project (0.15/0.15, via
-  0.5/0.3). Net class Power (VCC, +3V3, GND): 0.4 mm.
-- GND pour on both layers, not filled in the board file: press B after
-  routing (the JLC export fills them in its output).
+  0.5/0.3). Net class Power: see Routing.
+- GND pour on both layers.
 
 ## Routing
 
 Autorouted with Freerouting 2.6 (the hand-routed version is in
 `backup/`). The routing boundary was drawn 0.2 mm inside the board
-edge, so copper keeps 0.3 mm from it. Afterwards 27 GND stitching vias were
-placed where both GND pours are filled. DRC: 0 unconnected, only silk over
-the board edge (the module and USB-C overhang on purpose) and one starved
-thermal on a U1 corner GND pad, which a track connects anyway.
+edge, so copper keeps 0.3 mm from it. Afterwards 28 GND stitching vias were
+placed where both GND pours are filled, plus one GND via by U2. DRC:
+0 unconnected, schematic and board match. Left over: silk over the board
+edge (the module and USB-C overhang on purpose) and five starved thermals
+(GND pads with one thermal spoke instead of two; they are connected).
 
 Net class Power (+3V3, VCC, VSYS, VBUS): 0.3 mm. Electrically 0.2 mm would
 do (350 mA over 10 mm is about 10 mV); 0.3 mm is margin.
@@ -115,8 +115,8 @@ do (350 mA over 10 mm is about 10 mV); 0.3 mm is margin.
 
 `tools/jlc_export.sh` writes `production/`: `backpack-c6-gerber.zip`
 (gerbers + drill), `backpack-c6-bom.csv` and `backpack-c6-cpl.csv`.
-Run it again after every board change: the files in `production/` now are
-from the **unrouted** board, good for a quote only.
+Run it again after every board change. The files in `production/` match
+the routed board in this repo.
 
 - Parts on both sides: that is two-sided assembly at JLC.
 - Colour: white solder mask with black silkscreen (set in the KiCad
@@ -131,13 +131,15 @@ from the **unrouted** board, good for a quote only.
 - Check the rotation of every part in the JLC preview (CPL from KiCad).
 - TP1 is not in the BOM: it is copper only.
 
-## Still to check
+## Still to do
 
-- J1 is a Hanxia HX PM1.27-1x6P T PH3.4-YQ (C46061715): female, SMD,
-  3.4 mm high, staggered legs (footprint `..._SMD_Pin1Right`). On the
-  badge: a 1 x 6 male header, 1.27 mm, THT, in J3.
-- Firmware: the badge firmware has no UART yet (issues #10 and #22). Plan:
-  the WebUSB command set (`webusb_protocol.h`) over UART, framed.
+- Firmware (badge): there is no UART yet (issues #10 and #22). Plan: the
+  WebUSB command set (`webusb_protocol.h`) over UART, framed. Turn on the
+  internal pull-ups on PB16/PB17 (there are no pull-ups on the backpack).
+- Firmware (ESP): ESPHome or Zigbee; port the ch32fun SWIO programmer
+  (`pgm-esp32s2-ch32xx.c`) to the C6 to flash the badge over WiFi.
+- After building: measure the WiFi/Zigbee RSSI (the antenna lies over the
+  badge's ground plane).
 
 ## License
 
