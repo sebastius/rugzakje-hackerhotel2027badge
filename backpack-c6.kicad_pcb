@@ -53,7 +53,7 @@
 			)
 			(layer "dielectric 1"
 				(type "core")
-				(thickness 0.91)
+				(thickness 1.51)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)

@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-10.0.8~ubuntu26.04.1"
     },
-    "CreationDate": "2026-12-21T22:03:27+01:00"
+    "CreationDate": "2026-12-21T22:03:43+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -102,7 +102,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.91,
+      "Thickness": 1.51,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to B.Cu)"
