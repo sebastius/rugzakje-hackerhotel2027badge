@@ -86,7 +86,7 @@ VCC, so its pins switch at VCC level too.
 - 3D: the ESP32-C6-MINI-1 STEP is in `3dmodels/` (from Espressif, see the
   README there). The USB-C uses the GCT USB4105 model as a stand-in, as on
   the badge.
-- 2 layers, 1.0 mm, JLC-style rules in the project (0.15/0.15, via
+- 2 layers, 1.6 mm, JLC-style rules in the project (0.15/0.15, via
   0.5/0.3). Net class Power (VCC, +3V3, GND): 0.4 mm.
 - GND pour on both layers, not filled in the board file: press B after
   routing (the JLC export fills them in its output).
@@ -113,7 +113,7 @@ from the **unrouted** board, good for a quote only.
 - Parts on both sides: that is two-sided assembly at JLC.
 - Colour: white solder mask with black silkscreen (set in the KiCad
   stackup). At JLC choose PCB Color "White"; the silkscreen is then black.
-  Board thickness 1.0 mm.
+  Board thickness 1.6 mm.
 - J1 (C46061715, Hanxia 1 × 6 SMD socket, 1.27 mm, 3.4 mm high): its
   staggered legs match `PinSocket_1x06_P1.27mm_Vertical_SMD_Pin1Right`
   (checked in the JLC preview: the Pin1Left footprint was its mirror image).
